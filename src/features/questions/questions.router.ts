@@ -1,0 +1,60 @@
+import { TRPCError } from "@trpc/server";
+import {
+  createTRPCRouter,
+  baseProcedure,
+  studentProcedure,
+  alumniProcedure,
+} from "@/server/api/trpc";
+import { submitQuestionSchema, postAnswerSchema } from "./questions.schema";
+import {
+  submitQuestion,
+  getApprovedQuestions,
+  postAnswer,
+  getStudentQuestions,
+} from "./questions.service";
+
+export const questionsRouter = createTRPCRouter({
+  submitQuestion: studentProcedure()
+    .input(submitQuestionSchema)
+    .mutation(async ({ ctx, input }) => {
+      const profile = await ctx.db.studentProfile.findUnique({
+        where: { userId: ctx.user.id },
+      });
+      if (!profile) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Student profile required",
+        });
+      }
+      return submitQuestion(profile.id, input.content, ctx.db);
+    }),
+
+  getApprovedQuestions: baseProcedure.query(async ({ ctx }) => {
+    return getApprovedQuestions(ctx.db);
+  }),
+
+  postAnswer: alumniProcedure()
+    .input(postAnswerSchema)
+    .mutation(async ({ ctx, input }) => {
+      const profile = await ctx.db.alumniProfile.findUnique({
+        where: { userId: ctx.user.id },
+      });
+      if (!profile) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Alumni profile required",
+        });
+      }
+      return postAnswer(profile.id, input.questionId, input.content, ctx.db);
+    }),
+
+  getMyQuestions: studentProcedure().query(async ({ ctx }) => {
+    const profile = await ctx.db.studentProfile.findUnique({
+      where: { userId: ctx.user.id },
+    });
+    if (!profile) {
+      return [];
+    }
+    return getStudentQuestions(profile.id, ctx.db);
+  }),
+});

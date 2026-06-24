@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  role      Role     @default(STUDENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  studentProfile StudentProfile?
+  alumniProfile  AlumniProfile?
+}
+
+enum Role {
+  STUDENT
+  ALUMNI
+  MODERATOR
+}
+
+model StudentProfile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  anonymousName String   @unique
+  displayName   String
+  degree        String
+  yearOfStudy   Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  questions Question[]
+}
+
+model AlumniProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName    String
+  company        String
+  jobTitle       String
+  graduationYear Int
+  bio            String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  tags    Tag[]
+  answers Answer[]
+}
+
+model Tag {
+  id     String          @id @default(cuid())
+  name   String          @unique
+  alumni AlumniProfile[]
+}
+
+model Question {
+  id              String         @id @default(cuid())
+  content         String
+  status          QuestionStatus @default(PENDING)
+  studentId       String
+  student         StudentProfile @relation(fields: [studentId], references: [id])
+  moderatorId     String?
+  moderatedAt     DateTime?
+  rejectionReason String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  answers Answer[]
+
+  @@index([status])
+  @@index([studentId])
+}
+
+enum QuestionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Answer {
+  id         String        @id @default(cuid())
+  content    String
+  questionId String
+  question   Question      @relation(fields: [questionId], references: [id])
+  alumniId   String
+  alumni     AlumniProfile @relation(fields: [alumniId], references: [id])
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([questionId])
+  @@index([alumniId])
+}
