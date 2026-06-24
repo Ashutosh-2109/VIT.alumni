@@ -20,7 +20,7 @@ export function AlumniShell({ children }: { children: React.ReactNode }) {
     <>
       <header className="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto bg-surface-container/80 backdrop-blur-xl border-b border-white/5 shadow-sm">
         <div className="flex items-center">
-          <span className="text-headline-md font-headline-md font-bold text-primary tracking-tight">UniBridge</span>
+          <span className="text-headline-md font-headline-md font-bold text-primary tracking-tight">VIT.alumni</span>
         </div>
         <nav className="hidden md:flex items-center gap-8">
           <Link href="/alumni/dashboard" className={cn("border-b-2 pb-1 flex flex-col justify-center h-16 transition-colors duration-200", pathname === "/alumni/dashboard" ? "text-primary border-primary font-bold" : "text-on-surface-variant border-transparent hover:text-primary font-medium")}>

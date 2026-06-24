@@ -13,7 +13,7 @@ export default function HomePage() {
       <header className="w-full py-md px-gutter fixed top-0 z-50 glass-panel border-b-0">
         <div className="max-w-container-max mx-auto flex justify-between items-center">
           <div className="font-headline-md text-headline-md text-primary font-bold tracking-tight">
-            UniBridge
+            VIT.alumni
           </div>
           <div className="flex gap-md">
             <Link
@@ -113,7 +113,7 @@ export default function HomePage() {
       </main>
       <footer className="w-full py-lg px-gutter border-t border-white/5 bg-surface-container-low text-center mt-auto">
         <p className="font-label-sm text-label-sm text-on-surface-variant">
-          © 2024 UniBridge. Restricted Access.
+          © 2024 VIT.alumni. Restricted Access.
         </p>
       </footer>
     </>

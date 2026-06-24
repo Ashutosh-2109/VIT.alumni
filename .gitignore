@@ -37,8 +37,8 @@ yarn-error.log*
 next-env.d.ts
 
 # Agent and Documentation files
-AGENT.md
-CONTEXT.md
-SESSION_LOG.md
-Frontend_Figma.md
-architecture_notes.md
+docs/AGENT.md
+docs/CONTEXT.md
+docs/SESSION_LOG.md
+docs/Frontend_Figma.md
+docs/architecture_notes.md

@@ -81,7 +81,7 @@ export default function RegisterPage() {
         <CardHeader>
           <CardTitle>Create your account</CardTitle>
           <CardDescription>
-            Join UniBridge with your @{UNIVERSITY_EMAIL_DOMAIN} email
+            Join VIT.alumni with your @{UNIVERSITY_EMAIL_DOMAIN} email
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>

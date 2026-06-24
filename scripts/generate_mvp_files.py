@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate UniBridge MVP source files. Uses MOTIONDIV placeholders, then normalizes to div."""
+"""Generate VIT.alumni MVP source files. Uses MOTIONDIV placeholders, then normalizes to div."""
 
 from pathlib import Path
 
@@ -876,7 +876,7 @@ export default async function HomePage({
       <header className="border-b bg-card">
         <MOTIONDIV className="mx-auto max-w-4xl px-4 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <MOTIONDIV>
-            <h1 className="text-2xl font-bold text-primary">UniBridge</h1>
+            <h1 className="text-2xl font-bold text-primary">VIT.alumni</h1>
             <p className="text-sm text-muted-foreground">
               Anonymous student questions, answered by alumni
             </p>

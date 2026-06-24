@@ -163,7 +163,7 @@ async function createAlumniProfile(userId: string, displayName: string): Promise
 // ─── Main ────────────────────────────────────────────────────────────────────
 
 async function main(): Promise<void> {
-  console.log("\n🌱 Seeding UniBridge demo accounts...\n");
+  console.log("\n🌱 Seeding VIT.alumni demo accounts...\n");
   console.log(`Password for all demo accounts: ${DEMO_PASSWORD}\n`);
 
   for (const demo of demoUsers) {

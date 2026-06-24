@@ -55,7 +55,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-muted/30">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Sign in to UniBridge</CardTitle>
+          <CardTitle>Sign in to VIT.alumni</CardTitle>
           <CardDescription>
             University email only (@{UNIVERSITY_EMAIL_DOMAIN})
           </CardDescription>

@@ -19,7 +19,7 @@ export function StudentShell({ children, anonymousName }: { children: React.Reac
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
       <nav className="md:hidden fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto bg-surface-container/80 backdrop-blur-xl border-b border-white/5 shadow-sm">
-        <div className="text-headline-md font-headline-md font-bold text-primary">UniBridge</div>
+        <div className="text-headline-md font-headline-md font-bold text-primary">VIT.alumni</div>
         <div className="flex items-center gap-4 text-primary">
           <span className="material-symbols-outlined cursor-pointer" onClick={handleSignOut}>logout</span>
         </div>
@@ -27,7 +27,7 @@ export function StudentShell({ children, anonymousName }: { children: React.Reac
 
       <aside className="hidden lg:flex flex-col h-screen py-6 bg-surface-container border-r border-white/5 shadow-xl w-64 fixed left-0 top-0 z-40">
         <div className="px-6 mb-8 flex flex-col gap-4">
-          <div className="text-headline-md font-headline-md font-bold text-primary">UniBridge</div>
+          <div className="text-headline-md font-headline-md font-bold text-primary">VIT.alumni</div>
           <div className="flex items-center gap-3 mt-4 glass-panel p-3 rounded-xl border border-white/10">
             <div className="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden flex-shrink-0 flex items-center justify-center">
               <span className="material-symbols-outlined text-muted-foreground">person</span>

@@ -1,6 +1,6 @@
-# UniBridge
+# VIT.alumni
 
-UniBridge is a university-owned platform that connects students with alumni through a moderated anonymous Q&A board. This repository contains the MVP forum implementation built with Next.js, tRPC, Prisma, and Supabase.
+VIT.alumni is a university-owned platform that connects students with alumni through a moderated anonymous Q&A board. This repository contains the MVP forum implementation built with Next.js, tRPC, Prisma, and Supabase.
 
 ## What Works
 
@@ -23,7 +23,7 @@ UniBridge is a university-owned platform that connects students with alumni thro
 
 ## Local Setup
 
-1. Create `unibridge/.env.local` with:
+1. Create `.env.local` with:
 
 ```env
 DATABASE_URL=
