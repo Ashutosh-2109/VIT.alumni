@@ -7,9 +7,16 @@ import { Toaster } from "@/components/ui/sonner";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-plus-jakarta" });
 
+import type { Viewport } from "next";
+
+export const viewport: Viewport = {
+  themeColor: "#1e3a8a",
+};
+
 export const metadata: Metadata = {
   title: "VIT.alumni",
   description: "University alumni-student Q&A platform",
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
