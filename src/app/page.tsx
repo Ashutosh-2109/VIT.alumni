@@ -113,7 +113,7 @@ export default function HomePage() {
       </main>
       <footer className="w-full py-lg px-gutter border-t border-white/5 bg-surface-container-low text-center mt-auto">
         <p className="font-label-sm text-label-sm text-on-surface-variant">
-          © 2024 VIT.alumni. Restricted Access.
+          © {new Date().getFullYear()} VIT.alumni. Restricted Access.
         </p>
       </footer>
     </>
